@@ -48,3 +48,37 @@ PORT    STATE SERVICE
 445/tcp open  microsoft-ds
 
 # Nmap done at Mon Jun 29 20:36:50 2026 -- 256 IP addresses (5 hosts up) scanned in 22.94 seconds
+
+
+| IP Address   | Open Ports                       | Notes                       |
+| ------------ | -------------------------------- | --------------------------- |
+| 192.168.1.1  | 53, 80, 443, 1119                | Router                      |
+| 192.168.1.33 | 7000, 8008, 8009, 8443, 9000     | Network device/Smart device |
+| 192.168.1.34 | 135, 139, 445                    | Windows Laptop              |
+| 192.168.1.35 | None                             | All scanned ports closed    |
+| 192.168.1.36 | None (5060 filtered, 7 filtered) | Firewall filtering observed |
+
+                                               
+53  - DNS (Domain Name System) - Resolves domain names (e.g., google.com) into IP addresses. Commonly used by routers and DNS servers.  
+
+80 - HTTP - Used for web communication. Often hosts a router's web administration page or websites. Traffic is unencrypted.                                                                               
+443 - HTTPS - Secure version of HTTP using TLS/SSL encryption. Commonly used for secure web administration and websites.                                                                                      
+1119 - Registered Service (shown as bnetgame by Nmap) - Nmap identifies this port based on common registrations. On consumer devices, it may be used by vendor-specific services and requires further investigation to determine the exact application.
+
+135 - MSRPC (Microsoft Remote Procedure Call) - Allows Windows applications and services to communicate with one another. Common on Windows systems.   
+
+139 - NetBIOS Session Service - Used for legacy Windows file and printer sharing over local networks.                                                                                                                           
+445 - Microsoft-DS (SMB) - Used by Windows for file sharing, printer sharing, and other SMB network services.                                                                                                              
+7000 - AFS3 File Server - Commonly registered for AFS file server services, though other applications may also use this port depending on the device.  
+
+8008 - HTTP Alternate  - Frequently used by web interfaces, streaming devices, IoT devices, or development servers as an alternative HTTP port.                                                                          
+
+8009 - AJP13 - Apache JServ Protocol, used for communication between Apache HTTP Server and Apache Tomcat.                                                                                                     
+8443 - HTTPS Alternate - Alternative secure HTTPS port often used by web management interfaces or applications.                                                                                                          
+9000 - CSListener / Custom Application - Frequently used by custom applications, development servers, monitoring software, or management services. The exact application depends on the device.                                          
+
+Wireshark was used during the Nmap scan to observe TCP packets exchanged between the scanning host and devices on the local network. SYN packets initiated the scan, responses such as SYN/ACK indicated open ports, while filtered ports did not complete the expected handshake. This confirmed how Nmap determines port states.
+
+I used AI to analyze what risk each open port carried, and I have pasted all the notes that helped me learn about the ports. 
+
+Thank you.
